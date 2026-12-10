@@ -1,0 +1,75 @@
+=== MISSION SUMMARY: round_01 (patrol) ===
+Finished: 2026-11-29 10:23:00
+Mission time (simulated, stops excluded): 168.9 s
+Distance travelled: 11.42 m
+Unmapped obstacles detected: 3
+Route replans: 4   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 81.8 C is +17.0 sd from normal 52.1 C [outside healthy range, score +0.057]
+  S3  Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Check Required - vision: no warning signs visible | sensors: vibration 6.04 mm/s is +37.4 sd from normal 1.60 [isolation forest + outside healthy range, score -0.020]
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 3  Check Required: 2  High Priority: 1  Not Inspected: 0
+
+=== MISSION SUMMARY: round_02 (patrol) ===
+Finished: 2026-11-29 10:23:57
+Mission time (simulated, stops excluded): 164.9 s
+Distance travelled: 11.17 m
+Unmapped obstacles detected: 3
+Route replans: 3   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 82.4 C is +17.4 sd from normal 52.1 C [outside healthy range, score +0.054]
+  S3  Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 4  Check Required: 1  High Priority: 1  Not Inspected: 0
+
+=== MISSION SUMMARY: round_03 (patrol) ===
+Finished: 2026-11-29 10:24:55
+Mission time (simulated, stops excluded): 164.9 s
+Distance travelled: 11.25 m
+Unmapped obstacles detected: 4
+Route replans: 4   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 6  Check Required: 0  High Priority: 0  Not Inspected: 0
+
+=== MISSION SUMMARY: round_04 (patrol) ===
+Finished: 2026-11-29 10:25:48
+Mission time (simulated, stops excluded): 155.6 s
+Distance travelled: 10.74 m
+Unmapped obstacles detected: 1
+Route replans: 1   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 5  Check Required: 1  High Priority: 0  Not Inspected: 0
+
+=== MISSION SUMMARY: round_05 (patrol) ===
+Finished: 2026-11-29 10:26:57
+Mission time (simulated, stops excluded): 198.2 s
+Distance travelled: 14.38 m
+Unmapped obstacles detected: 3
+Route replans: 3   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 5  Check Required: 1  High Priority: 0  Not Inspected: 0
+

@@ -1,0 +1,287 @@
+Warning: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+WARNING: Could not listen to extern controllers and robot windows on port 1235. Port 1235 is already in use. Using port 1236 instead. This could be caused by another running instance of Webots. You should use the '--port' option to start several instances of Webots.
+WARNING: Could not listen to extern controllers and robot windows on port 1234. Port 1234 is already in use. Using port 1236 instead. This could be caused by another running instance of Webots. You should use the '--port' option to start several instances of Webots.
+WARNING: It is not recommended to run Webots as root.
+WARNING: Cannot initialize the sound engine: Cannot initialize OpenAL default device 'OpenAL Soft'
+INFO: industry_guard: Starting controller: python3 -u industry_guard.py
+[ANOMALY] Isolation Forest trained per machine on 900 healthy readings (S1:150, S2:150, S3:150, S4:150, S5:150, S6:150)
+[SETTINGS] mode=patrol interval=10s rounds=5 runs=12
+[CONTROL] Click the 3D view, then: S = stop, G = start, SPACE = toggle, R = re-check now, E = end patrol
+
+=== Industry Guard AI: round_01 started ===
+
+-> Heading to S1 (Electric Motor)
+  [A*] Route to S1: 59 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-1.33, -0.56) - map updated, replanning
+  [A*] Route to S1: 45 grid cells -> 4 smoothed waypoints
+  [INSPECT] S1 Electric Motor: T=54.93 C, V=2.07 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S2 (Water Pump)
+  [A*] Route to S2: 26 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-0.55, 1.41) - map updated, replanning
+  [A*] Route to S2: 19 grid cells -> 4 smoothed waypoints
+  [INSPECT] S2 Water Pump: T=81.75 C, V=2.35 mm/s -> High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 81.8 C is +17.0 sd from normal 52.1 C [outside healthy range, score +0.057]
+
+-> Heading to S3 (Air Compressor)
+  [A*] Route to S3: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S3 Air Compressor: T=58.19 C, V=2.16 mm/s -> Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S4 (Transformer)
+  [A*] Route to S4: 23 grid cells -> 1 smoothed waypoints
+  [INSPECT] S4 Transformer: T=58.91 C, V=6.04 mm/s -> Check Required - vision: no warning signs visible | sensors: vibration 6.04 mm/s is +37.4 sd from normal 1.60 [isolation forest + outside healthy range, score -0.020]
+
+-> Heading to S5 (Diesel Generator)
+  [A*] Route to S5: 25 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (1.32, -0.41) - map updated, replanning
+  [A*] Route to S5: 19 grid cells -> 4 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (1.38, -0.41) - map updated, replanning
+  [A*] Route to S5: 22 grid cells -> 4 smoothed waypoints
+  [INSPECT] S5 Diesel Generator: T=54.24 C, V=2.55 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S6 (Control Panel)
+  [A*] Route to S6: 22 grid cells -> 1 smoothed waypoints
+  [INSPECT] S6 Control Panel: T=45.56 C, V=0.7 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> No stations left. Returning to charging dock
+  [A*] Route to DOCK: 37 grid cells -> 1 smoothed waypoints
+
+=== MISSION SUMMARY: round_01 (patrol) ===
+Finished: 2026-11-29 10:23:00
+Mission time (simulated, stops excluded): 168.9 s
+Distance travelled: 11.42 m
+Unmapped obstacles detected: 3
+Route replans: 4   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 81.8 C is +17.0 sd from normal 52.1 C [outside healthy range, score +0.057]
+  S3  Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Check Required - vision: no warning signs visible | sensors: vibration 6.04 mm/s is +37.4 sd from normal 1.60 [isolation forest + outside healthy range, score -0.020]
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 3  Check Required: 2  High Priority: 1  Not Inspected: 0
+
+[PATROL] Docked. Next re-check in 10 s (R = re-check now, S = stop, E = end patrol)
+
+[SIMULATION] Round 2: machine changes (hidden from the robot): S4 repaired
+[SIMULATION] New obstacle layout: UNMAPPED_1@(1.31,0.89); UNMAPPED_2@(-0.47,1.34); UNMAPPED_3@(-1.39,0.32)
+
+=== Industry Guard AI: round_02 started ===
+
+-> Heading to S1 (Electric Motor)
+  [A*] Route to S1: 58 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-1.43, 0.34) - map updated, replanning
+  [A*] Route to S1: 27 grid cells -> 2 smoothed waypoints
+  [INSPECT] S1 Electric Motor: T=53.85 C, V=2.06 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S2 (Water Pump)
+  [A*] Route to S2: 26 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-0.47, 1.31) - map updated, replanning
+  [A*] Route to S2: 19 grid cells -> 4 smoothed waypoints
+  [INSPECT] S2 Water Pump: T=82.39 C, V=2.27 mm/s -> High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 82.4 C is +17.4 sd from normal 52.1 C [outside healthy range, score +0.054]
+
+-> Heading to S3 (Air Compressor)
+  [A*] Route to S3: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S3 Air Compressor: T=58.46 C, V=2.03 mm/s -> Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S4 (Transformer)
+  [A*] Route to S4: 23 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (1.32, 0.85) - map updated, replanning
+  [A*] Route to S4: 19 grid cells -> 3 smoothed waypoints
+  [INSPECT] S4 Transformer: T=60.77 C, V=1.69 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S5 (Diesel Generator)
+  [A*] Route to S5: 25 grid cells -> 1 smoothed waypoints
+  [INSPECT] S5 Diesel Generator: T=55.77 C, V=2.61 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S6 (Control Panel)
+  [A*] Route to S6: 22 grid cells -> 1 smoothed waypoints
+  [INSPECT] S6 Control Panel: T=46.27 C, V=0.88 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> No stations left. Returning to charging dock
+  [A*] Route to DOCK: 37 grid cells -> 1 smoothed waypoints
+
+=== MISSION SUMMARY: round_02 (patrol) ===
+Finished: 2026-11-29 10:23:57
+Mission time (simulated, stops excluded): 164.9 s
+Distance travelled: 11.17 m
+Unmapped obstacles detected: 3
+Route replans: 3   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  High Priority - vision: red warning panel detected (43.3% of view) | sensors: temperature 82.4 C is +17.4 sd from normal 52.1 C [outside healthy range, score +0.054]
+  S3  Check Required - vision: red warning panel detected (43.9% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 4  Check Required: 1  High Priority: 1  Not Inspected: 0
+
+[PATROL] Docked. Next re-check in 10 s (R = re-check now, S = stop, E = end patrol)
+
+[SIMULATION] Round 3: machine changes (hidden from the robot): S2 repaired, S3 repaired
+[SIMULATION] New obstacle layout: UNMAPPED_1@(1.15,0.86); UNMAPPED_2@(0.45,1.43); UNMAPPED_3@(0.81,-1.19)
+
+=== Industry Guard AI: round_03 started ===
+
+-> Heading to S1 (Electric Motor)
+  [A*] Route to S1: 58 grid cells -> 1 smoothed waypoints
+  [INSPECT] S1 Electric Motor: T=57.05 C, V=2.13 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S2 (Water Pump)
+  [A*] Route to S2: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S2 Water Pump: T=51.07 C, V=2.17 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S3 (Air Compressor)
+  [A*] Route to S3: 26 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (0.39, 1.50) - map updated, replanning
+  [A*] Route to S3: 22 grid cells -> 2 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (0.51, 1.40) - map updated, replanning
+  [A*] Route to S3: 20 grid cells -> 3 smoothed waypoints
+  [INSPECT] S3 Air Compressor: T=57.94 C, V=2.09 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S4 (Transformer)
+  [A*] Route to S4: 23 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (1.16, 0.78) - map updated, replanning
+  [A*] Route to S4: 17 grid cells -> 2 smoothed waypoints
+  [INSPECT] S4 Transformer: T=60.94 C, V=1.6 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S5 (Diesel Generator)
+  [A*] Route to S5: 25 grid cells -> 1 smoothed waypoints
+  [INSPECT] S5 Diesel Generator: T=53.59 C, V=2.55 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S6 (Control Panel)
+  [A*] Route to S6: 22 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (0.79, -1.25) - map updated, replanning
+  [A*] Route to S6: 16 grid cells -> 3 smoothed waypoints
+  [INSPECT] S6 Control Panel: T=43.14 C, V=0.75 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> No stations left. Returning to charging dock
+  [A*] Route to DOCK: 37 grid cells -> 1 smoothed waypoints
+
+=== MISSION SUMMARY: round_03 (patrol) ===
+Finished: 2026-11-29 10:24:55
+Mission time (simulated, stops excluded): 164.9 s
+Distance travelled: 11.25 m
+Unmapped obstacles detected: 4
+Route replans: 4   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 6  Check Required: 0  High Priority: 0  Not Inspected: 0
+
+[PATROL] Docked. Next re-check in 10 s (R = re-check now, S = stop, E = end patrol)
+
+[SIMULATION] Round 4: machine changes (hidden from the robot): S3 developed panel
+[SIMULATION] New obstacle layout: UNMAPPED_1@(-1.24,0.78); UNMAPPED_2@(-0.37,-0.05); UNMAPPED_3@(-1.22,-0.25)
+
+=== Industry Guard AI: round_04 started ===
+
+-> Heading to S1 (Electric Motor)
+  [A*] Route to S1: 58 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-1.21, 0.80) - map updated, replanning
+  [A*] Route to S1: 18 grid cells -> 3 smoothed waypoints
+  [INSPECT] S1 Electric Motor: T=54.18 C, V=2.07 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S2 (Water Pump)
+  [A*] Route to S2: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S2 Water Pump: T=55.0 C, V=2.28 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S3 (Air Compressor)
+  [A*] Route to S3: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S3 Air Compressor: T=58.86 C, V=2.12 mm/s -> Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S4 (Transformer)
+  [A*] Route to S4: 23 grid cells -> 1 smoothed waypoints
+  [INSPECT] S4 Transformer: T=60.77 C, V=1.54 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S5 (Diesel Generator)
+  [A*] Route to S5: 25 grid cells -> 1 smoothed waypoints
+  [INSPECT] S5 Diesel Generator: T=54.19 C, V=2.71 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S6 (Control Panel)
+  [A*] Route to S6: 22 grid cells -> 1 smoothed waypoints
+  [INSPECT] S6 Control Panel: T=45.64 C, V=0.84 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> No stations left. Returning to charging dock
+  [A*] Route to DOCK: 37 grid cells -> 1 smoothed waypoints
+
+=== MISSION SUMMARY: round_04 (patrol) ===
+Finished: 2026-11-29 10:25:48
+Mission time (simulated, stops excluded): 155.6 s
+Distance travelled: 10.74 m
+Unmapped obstacles detected: 1
+Route replans: 1   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 5  Check Required: 1  High Priority: 0  Not Inspected: 0
+
+[PATROL] Docked. Next re-check in 10 s (R = re-check now, S = stop, E = end patrol)
+
+[SIMULATION] Round 5: machine changes (hidden from the robot): none
+[SIMULATION] New obstacle layout: UNMAPPED_1@(-1.46,-0.44); UNMAPPED_2@(-1.28,0.31); UNMAPPED_3@(-0.37,-1.33)
+
+=== Industry Guard AI: round_05 started ===
+
+-> Heading to S1 (Electric Motor)
+  [A*] Route to S1: 58 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-1.44, -0.39) - map updated, replanning
+  [A*] Route to S1: 43 grid cells -> 3 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-1.26, 0.30) - map updated, replanning
+  [A*] Route to S1: 93 grid cells -> 3 smoothed waypoints
+  [INSPECT] S1 Electric Motor: T=52.7 C, V=1.96 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S2 (Water Pump)
+  [A*] Route to S2: 25 grid cells -> 1 smoothed waypoints
+  [INSPECT] S2 Water Pump: T=48.5 C, V=2.19 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S3 (Air Compressor)
+  [A*] Route to S3: 26 grid cells -> 1 smoothed waypoints
+  [INSPECT] S3 Air Compressor: T=60.08 C, V=2.15 mm/s -> Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S4 (Transformer)
+  [A*] Route to S4: 23 grid cells -> 1 smoothed waypoints
+  [INSPECT] S4 Transformer: T=63.06 C, V=1.57 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S5 (Diesel Generator)
+  [A*] Route to S5: 25 grid cells -> 1 smoothed waypoints
+  [INSPECT] S5 Diesel Generator: T=50.83 C, V=2.61 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> Heading to S6 (Control Panel)
+  [A*] Route to S6: 22 grid cells -> 1 smoothed waypoints
+  [INSPECT] S6 Control Panel: T=44.25 C, V=0.77 mm/s -> Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+
+-> No stations left. Returning to charging dock
+  [A*] Route to DOCK: 37 grid cells -> 1 smoothed waypoints
+  [SENSORS] Unmapped obstacle near (-0.42, -1.31) - map updated, replanning
+  [A*] Route to DOCK: 27 grid cells -> 2 smoothed waypoints
+
+=== MISSION SUMMARY: round_05 (patrol) ===
+Finished: 2026-11-29 10:26:57
+Mission time (simulated, stops excluded): 198.2 s
+Distance travelled: 14.38 m
+Unmapped obstacles detected: 3
+Route replans: 3   Camera re-alignments: 0
+Returned to dock: yes
+  S1  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S2  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S3  Check Required - vision: red warning panel detected (44.8% of view) | sensors: temperature and vibration within this machine's normal range
+  S4  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S5  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+  S6  Normal - vision: no warning signs visible | sensors: temperature and vibration within this machine's normal range
+Normal: 5  Check Required: 1  High Priority: 0  Not Inspected: 0
+
+[PATROL] Patrol finished - robot parked at the dock
+
+Outputs saved in: /home/run_patrol/controllers/industry_guard/output
+INFO: industry_guard: Terminating.

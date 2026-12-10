@@ -1,0 +1,31 @@
+=== TEST SUMMARY ===
+Runs: 12   Passed: 12   Success rate: 100%
+Station verdicts correct: 72/72 (100.0%)
+Returned to dock: 12/12
+Mission time: mean 156.6 s, sd 8.2 s, range 146.6-172.4 s
+Distance: mean 10.51 m
+Unmapped obstacles detected: 23   Replans: 27   Camera re-alignments: 1
+
+Vision (warning panel): precision 1.00  recall 1.00  accuracy 1.00  (TP 23, FP 0, FN 0, TN 47)
+Sensor anomaly (Isolation Forest + range check): precision 1.00  recall 1.00  accuracy 1.00  (TP 24, FP 0, FN 0, TN 46)
+  alarms raised by: outside healthy range 16, isolation forest + outside healthy range 8
+
+Status confusion matrix (rows = expected, columns = robot):
+                          Normal  Check Required   High Priority   Not Inspected
+Normal                        28               0               0               0
+Check Required                 0              39               0               0
+High Priority                  0               0               4               0
+Not Inspected                  0               0               0               1
+
+Run  1: baseline         PASS  time 168.2 s, verdicts 6/6, dock yes - all statuses as expected
+Run  2: random           PASS  time 158.5 s, verdicts 6/6, dock yes - all statuses as expected
+Run  3: random           PASS  time 157.0 s, verdicts 6/6, dock yes - all statuses as expected
+Run  4: random           PASS  time 146.6 s, verdicts 6/6, dock yes - all statuses as expected
+Run  5: random           PASS  time 154.1 s, verdicts 6/6, dock yes - all statuses as expected
+Run  6: random           PASS  time 150.6 s, verdicts 6/6, dock yes - all statuses as expected
+Run  7: random           PASS  time 172.4 s, verdicts 6/6, dock yes - all statuses as expected
+Run  8: random           PASS  time 160.5 s, verdicts 6/6, dock yes - all statuses as expected
+Run  9: random           PASS  time 149.1 s, verdicts 6/6, dock yes - all statuses as expected
+Run 10: blocked_station  PASS  time 149.2 s, verdicts 6/6, dock yes - all statuses as expected
+Run 11: camera_fault     PASS  time 147.7 s, verdicts 6/6, dock yes - all statuses as expected
+Run 12: sensor_fault     PASS  time 165.3 s, verdicts 6/6, dock yes - all statuses as expected

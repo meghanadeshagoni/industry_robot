@@ -1,0 +1,73 @@
+run,scenario,station_id,true_panel,true_sensor_fault,visual_result,sensor_anomaly,detected_by,expected_status,robot_status,correct
+1,baseline,S1,no,no,ok,no,none,Normal,Normal,yes
+1,baseline,S2,yes,yes,fault,yes,outside healthy range,High Priority,High Priority,yes
+1,baseline,S3,yes,no,fault,no,none,Check Required,Check Required,yes
+1,baseline,S4,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+1,baseline,S5,no,no,ok,no,none,Normal,Normal,yes
+1,baseline,S6,no,no,ok,no,none,Normal,Normal,yes
+2,random,S1,yes,yes,fault,yes,outside healthy range,High Priority,High Priority,yes
+2,random,S2,no,no,ok,no,none,Normal,Normal,yes
+2,random,S3,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+2,random,S4,no,no,ok,no,none,Normal,Normal,yes
+2,random,S5,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+2,random,S6,no,no,ok,no,none,Normal,Normal,yes
+3,random,S1,no,no,ok,no,none,Normal,Normal,yes
+3,random,S2,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+3,random,S3,yes,no,fault,no,none,Check Required,Check Required,yes
+3,random,S4,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+3,random,S5,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+3,random,S6,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+4,random,S1,no,no,ok,no,none,Normal,Normal,yes
+4,random,S2,yes,no,fault,no,none,Check Required,Check Required,yes
+4,random,S3,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+4,random,S4,yes,no,fault,no,none,Check Required,Check Required,yes
+4,random,S5,no,no,ok,no,none,Normal,Normal,yes
+4,random,S6,no,no,ok,no,none,Normal,Normal,yes
+5,random,S1,no,no,ok,no,none,Normal,Normal,yes
+5,random,S2,no,no,ok,no,none,Normal,Normal,yes
+5,random,S3,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+5,random,S4,yes,no,fault,no,none,Check Required,Check Required,yes
+5,random,S5,yes,no,fault,no,none,Check Required,Check Required,yes
+5,random,S6,no,no,ok,no,none,Normal,Normal,yes
+6,random,S1,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+6,random,S2,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+6,random,S3,yes,no,fault,no,none,Check Required,Check Required,yes
+6,random,S4,no,no,ok,no,none,Normal,Normal,yes
+6,random,S5,no,no,ok,no,none,Normal,Normal,yes
+6,random,S6,yes,no,fault,no,none,Check Required,Check Required,yes
+7,random,S1,yes,no,fault,no,none,Check Required,Check Required,yes
+7,random,S2,no,no,ok,no,none,Normal,Normal,yes
+7,random,S3,yes,no,fault,no,none,Check Required,Check Required,yes
+7,random,S4,yes,no,fault,no,none,Check Required,Check Required,yes
+7,random,S5,no,no,ok,no,none,Normal,Normal,yes
+7,random,S6,yes,no,fault,no,none,Check Required,Check Required,yes
+8,random,S1,yes,no,fault,no,none,Check Required,Check Required,yes
+8,random,S2,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+8,random,S3,yes,yes,fault,yes,isolation forest + outside healthy range,High Priority,High Priority,yes
+8,random,S4,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+8,random,S5,no,no,ok,no,none,Normal,Normal,yes
+8,random,S6,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+9,random,S1,yes,no,fault,no,none,Check Required,Check Required,yes
+9,random,S2,yes,no,fault,no,none,Check Required,Check Required,yes
+9,random,S3,no,no,ok,no,none,Normal,Normal,yes
+9,random,S4,no,no,ok,no,none,Normal,Normal,yes
+9,random,S5,yes,no,fault,no,none,Check Required,Check Required,yes
+9,random,S6,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+10,blocked_station,S1,no,no,ok,no,none,Normal,Normal,yes
+10,blocked_station,S2,yes,no,fault,no,none,Check Required,Check Required,yes
+10,blocked_station,S3,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+10,blocked_station,S4,yes,no,fault,no,none,Check Required,Check Required,yes
+10,blocked_station,S5,yes,no,not inspected,not inspected,,Not Inspected,Not Inspected,yes
+10,blocked_station,S6,no,no,ok,no,none,Normal,Normal,yes
+11,camera_fault,S1,no,yes,unusable,yes,outside healthy range,Check Required,Check Required,yes
+11,camera_fault,S2,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+11,camera_fault,S3,no,yes,ok,yes,outside healthy range,Check Required,Check Required,yes
+11,camera_fault,S4,no,no,ok,no,none,Normal,Normal,yes
+11,camera_fault,S5,no,no,ok,no,none,Normal,Normal,yes
+11,camera_fault,S6,no,no,ok,no,none,Normal,Normal,yes
+12,sensor_fault,S1,no,no,ok,no,none,Normal,Normal,yes
+12,sensor_fault,S2,no,no,ok,no,none,Normal,Normal,yes
+12,sensor_fault,S3,yes,yes,fault,yes,outside healthy range,High Priority,High Priority,yes
+12,sensor_fault,S4,no,no,ok,no,none,Normal,Normal,yes
+12,sensor_fault,S5,no,yes,ok,yes,isolation forest + outside healthy range,Check Required,Check Required,yes
+12,sensor_fault,S6,yes,no,fault,failed,,Check Required,Check Required,yes

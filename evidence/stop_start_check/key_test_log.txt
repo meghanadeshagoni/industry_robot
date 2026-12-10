@@ -1,0 +1,16 @@
+[CONTROL] Click the 3D view, then: S = stop, G = start, SPACE = toggle, R = re-check now, E = end patrol
+[KEY TEST] t=20.0s pressing S, robot at (-1.402, -0.058)
+[CONTROL] Robot STOPPED - press G (or SPACE) to start again
+[KEY TEST] t=35.0s pressing G, robot at (-1.402, -0.058)
+[CONTROL] Robot STARTED
+[KEY TEST] resumed after 15.0 s stopped, robot at (-1.402, -0.058)
+=== MISSION SUMMARY: round_01 (patrol) ===
+Mission time (simulated, stops excluded): 168.9 s
+[PATROL] Docked. Next re-check in 300 s (R = re-check now, S = stop, E = end patrol)
+[KEY TEST] t=200.0s pressing R, robot at (-1.471, -1.498)
+[CONTROL] Re-check requested - next round starts as soon as possible
+[KEY TEST] t=230.0s pressing E, robot at (-1.210, 1.027)
+[CONTROL] Patrol will end after the current round
+=== MISSION SUMMARY: round_02 (patrol) ===
+Mission time (simulated, stops excluded): 165.1 s
+[PATROL] Patrol finished - robot parked at the dock
