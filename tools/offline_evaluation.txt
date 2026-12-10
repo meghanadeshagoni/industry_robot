@@ -1,0 +1,25 @@
+Industry Guard AI - offline evaluation
+
+1. ANOMALY DETECTION - fresh validation data (200 visits x 6 machines per case, seed 999)
+   case                             forest only  forest + range
+   healthy                                0.2 %           0.2 %   (false alarm rate)
+   overheating                           32.7 %         100.0 %   (detection rate)
+   vibration                             40.3 %          99.9 %   (detection rate)
+   mild overheating (+14..18 C)          31.5 %         100.0 %   (detection rate)
+   mild vibration (x2.0..2.4)            41.4 %          99.7 %   (detection rate)
+
+2. DECISION RULES
+   visual=True  sensor=True  complete=True  -> High Priority  OK
+   visual=True  sensor=False complete=True  -> Check Required OK
+   visual=False sensor=True  complete=True  -> Check Required OK
+   visual=False sensor=False complete=True  -> Normal         OK
+   visual=False sensor=False complete=False -> Check Required OK
+   visual=True  sensor=True  complete=False -> High Priority  OK
+   6/6 correct
+
+3. A* ROUTES ON THE KNOWN MAP
+   routes found between all target pairs: 42/42
+
+4. VISION ON SAVED FRAMES (evidence/test_mode)
+   frames scored: 71   TP 23  FP 0  FN 0  TN 48   accuracy 1.000
+
