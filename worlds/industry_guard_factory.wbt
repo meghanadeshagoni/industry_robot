@@ -1,0 +1,1447 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Industry Guard AI - advanced simulated factory floor"
+  ]
+  title "Industry Guard AI"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation -0.2916 0.2916 0.9109 1.664
+  position 0 -4.6 3.4
+}
+TexturedBackground {
+  texture "factory"
+}
+TexturedBackgroundLight {
+  texture "factory"
+  castShadows TRUE
+}
+RectangleArena {
+  floorSize 4 4
+  floorTileSize 0.5 0.5
+  floorAppearance PBRAppearance {
+    baseColor 0.42 0.44 0.47
+    roughness 0.95
+    metalness 0
+  }
+  wallThickness 0.03
+  wallHeight 0.3
+}
+
+# ================================================================ FLOOR
+DEF FLOOR_MARKINGS Pose {
+  translation 0 0 0.001
+  children [
+    # production zone
+    Pose {
+      translation 0 1.25 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.36 0.42 0.50
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 3.5 0.75 0.001
+          }
+        }
+      ]
+    }
+    # power room zone
+    Pose {
+      translation 1.475 -0.4 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.52 0.47 0.28
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.75 2.2 0.001
+          }
+        }
+      ]
+    }
+    # control room zone
+    Pose {
+      translation 0.3 -1.45 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.38 0.44 0.40
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.9 0.7 0.001
+          }
+        }
+      ]
+    }
+    # maintenance bay zone
+    Pose {
+      translation -1.45 -1.45 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.30 0.40 0.34
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.75 0.75 0.001
+          }
+        }
+      ]
+    }
+    # perimeter safety lines
+    Pose {
+      translation 0 1.88 0
+      children [
+        DEF LANE_LONG Shape {
+          appearance DEF LANE_PAINT PBRAppearance {
+            baseColor 0.95 0.75 0.05
+            roughness 0.8
+            metalness 0
+          }
+          geometry Box {
+            size 3.76 0.03 0.002
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -1.88 0
+      children [
+        USE LANE_LONG
+      ]
+    }
+    Pose {
+      translation 1.88 0 0
+      rotation 0 0 1 1.5708
+      children [
+        USE LANE_LONG
+      ]
+    }
+    Pose {
+      translation -1.88 0 0
+      rotation 0 0 1 1.5708
+      children [
+        USE LANE_LONG
+      ]
+    }
+    # hazard striping along the power room edge
+    Pose {
+      translation 1.09 -0.4 0
+      children [
+        Shape {
+          appearance USE LANE_PAINT
+          geometry Box {
+            size 0.04 2.2 0.002
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 1.09 0.5 0.0005
+      children [
+        DEF HAZARD_BLACK Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.05 0.05
+            roughness 0.8
+            metalness 0
+          }
+          geometry Box {
+            size 0.04 0.1 0.002
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 1.09 0.2 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    Pose {
+      translation 1.09 -0.1 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    Pose {
+      translation 1.09 -0.4 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    Pose {
+      translation 1.09 -0.7 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    Pose {
+      translation 1.09 -1.0 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    Pose {
+      translation 1.09 -1.3 0.0005
+      children [
+        USE HAZARD_BLACK
+      ]
+    }
+    # main walkway
+    Pose {
+      translation -0.2 0.15 0
+      children [
+        DEF WALKWAY Shape {
+          appearance PBRAppearance {
+            baseColor 0.92 0.92 0.92
+            roughness 0.8
+            metalness 0
+          }
+          geometry Box {
+            size 2.4 0.02 0.002
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.2 -0.15 0
+      children [
+        USE WALKWAY
+      ]
+    }
+    # inspection points
+    Pose {
+      translation -1.2 1.35 0
+      children [
+        DEF STOP_MARK Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.87 0.9
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.2 0.2 0.002
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 1.35 0
+      children [
+        USE STOP_MARK
+      ]
+    }
+    Pose {
+      translation 1.2 1.35 0
+      children [
+        USE STOP_MARK
+      ]
+    }
+    Pose {
+      translation 1.35 0.2 0
+      children [
+        USE STOP_MARK
+      ]
+    }
+    Pose {
+      translation 1.35 -1.0 0
+      children [
+        USE STOP_MARK
+      ]
+    }
+    Pose {
+      translation 0.3 -1.35 0
+      children [
+        USE STOP_MARK
+      ]
+    }
+    # charging dock pad
+    Pose {
+      translation -1.5 -1.5 0.0005
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.65 0.3
+            emissiveColor 0.02 0.2 0.08
+            roughness 0.8
+            metalness 0
+          }
+          geometry Box {
+            size 0.3 0.3 0.002
+          }
+        }
+        Pose {
+          translation 0 0 0.0005
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.42 0.44 0.47
+                roughness 0.95
+                metalness 0
+              }
+              geometry Box {
+                size 0.22 0.22 0.003
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+# ===================================================== WALL DECORATION
+DEF OVERHEAD_PIPES Pose {
+  translation 0 1.95 0.26
+  children [
+    Pose {
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance DEF PIPE_GREY PBRAppearance {
+            baseColor 0.6 0.62 0.65
+            roughness 0.3
+            metalness 0.8
+          }
+          geometry Cylinder {
+            height 3.7
+            radius 0.02
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.01 0.05
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.45 0.25
+            roughness 0.4
+            metalness 0.5
+          }
+          geometry Cylinder {
+            height 3.7
+            radius 0.015
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF WARNING_SIGNS Pose {
+  translation 0 1.978 0.2
+  children [
+    Pose {
+      translation -1.2 0 0
+      children [
+        DEF SIGN Group {
+          children [
+            Shape {
+              appearance USE LANE_PAINT
+              geometry Box {
+                size 0.16 0.006 0.09
+              }
+            }
+            Pose {
+              translation 0 -0.004 0
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.05 0.05 0.05
+                    roughness 0.8
+                    metalness 0
+                  }
+                  geometry Box {
+                    size 0.1 0.004 0.04
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0
+      children [
+        USE SIGN
+      ]
+    }
+    Pose {
+      translation 1.2 0 0
+      children [
+        USE SIGN
+      ]
+    }
+  ]
+}
+DEF PILLAR_NE Solid {
+  translation 1.92 1.92 0
+  children [
+    Pose {
+      translation 0 0 0.3
+      children [
+        DEF PILLAR_SHAPE Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.65 0.05
+            roughness 0.5
+            metalness 0.4
+          }
+          geometry Box {
+            size 0.08 0.08 0.6
+          }
+        }
+      ]
+    }
+  ]
+  name "pillar NE"
+  boundingObject DEF PILLAR_BOUND Pose {
+    translation 0 0 0.3
+    children [
+      Box {
+        size 0.08 0.08 0.6
+      }
+    ]
+  }
+}
+DEF PILLAR_NW Solid {
+  translation -1.92 1.92 0
+  children [
+    Pose {
+      translation 0 0 0.3
+      children [
+        USE PILLAR_SHAPE
+      ]
+    }
+  ]
+  name "pillar NW"
+  boundingObject USE PILLAR_BOUND
+}
+DEF PILLAR_SE Solid {
+  translation 1.92 -1.92 0
+  children [
+    Pose {
+      translation 0 0 0.3
+      children [
+        USE PILLAR_SHAPE
+      ]
+    }
+  ]
+  name "pillar SE"
+  boundingObject USE PILLAR_BOUND
+}
+DEF PILLAR_SW Solid {
+  translation -1.92 -1.92 0
+  children [
+    Pose {
+      translation 0 0 0.3
+      children [
+        USE PILLAR_SHAPE
+      ]
+    }
+  ]
+  name "pillar SW"
+  boundingObject USE PILLAR_BOUND
+}
+
+# ============================================== PRODUCTION LINE (NORTH)
+DEF S1_MOTOR Solid {
+  translation -1.2 1.65 0
+  children [
+    Pose {
+      translation 0 0 0.07
+      children [
+        Shape {
+          appearance DEF MOTOR_BLUE PBRAppearance {
+            baseColor 0.18 0.33 0.58
+            roughness 0.5
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.3 0.2 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.2
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance USE MOTOR_BLUE
+          geometry Cylinder {
+            height 0.24
+            radius 0.06
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.13 0 0.2
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance DEF STEEL PBRAppearance {
+            baseColor 0.72 0.74 0.76
+            roughness 0.3
+            metalness 0.8
+          }
+          geometry Cylinder {
+            height 0.04
+            radius 0.015
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.1025 0.07
+      children [
+        Shape {
+          appearance DEF DARK_PANEL PBRAppearance {
+            baseColor 0.1 0.11 0.13
+            roughness 0.6
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.2 0.005 0.08
+          }
+        }
+      ]
+    }
+    DEF S1_FAN Pose {
+      translation -0.135 0 0.2
+      rotation 1 0 0 0
+      children [
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Box {
+            size 0.006 0.11 0.022
+          }
+        }
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Box {
+            size 0.006 0.022 0.11
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.11 0.06 0.22
+      children [
+        DEF BEACON_POST Shape {
+          appearance USE STEEL
+          geometry Cylinder {
+            height 0.16
+            radius 0.006
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.11 0.06 0.32
+      children [
+        Shape {
+          appearance DEF S1_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry DEF BEACON_LAMP Cylinder {
+            height 0.04
+            radius 0.022
+          }
+        }
+      ]
+    }
+  ]
+  name "S1 electric motor"
+  boundingObject Pose {
+    translation 0 0 0.07
+    children [
+      Box {
+        size 0.3 0.2 0.14
+      }
+    ]
+  }
+}
+DEF S2_PUMP Solid {
+  translation 0 1.65 0
+  children [
+    Pose {
+      translation 0 0 0.06
+      children [
+        Shape {
+          appearance DEF PUMP_TEAL PBRAppearance {
+            baseColor 0.12 0.48 0.5
+            roughness 0.5
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.3 0.2 0.12
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.02 0.165
+      children [
+        Shape {
+          appearance USE PUMP_TEAL
+          geometry Cylinder {
+            height 0.09
+            radius 0.07
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.02 0.25
+      children [
+        Shape {
+          appearance USE MOTOR_BLUE
+          geometry Cylinder {
+            height 0.08
+            radius 0.045
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.02 0.17
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance USE STEEL
+          geometry Cylinder {
+            height 0.34
+            radius 0.025
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.11 0.06 0.22
+      children [
+        USE BEACON_POST
+      ]
+    }
+    Pose {
+      translation -0.11 0.06 0.32
+      children [
+        Shape {
+          appearance DEF S2_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry USE BEACON_LAMP
+        }
+      ]
+    }
+  ]
+  name "S2 water pump"
+  boundingObject Pose {
+    translation 0 0 0.06
+    children [
+      Box {
+        size 0.3 0.2 0.12
+      }
+    ]
+  }
+}
+DEF S3_COMPRESSOR Solid {
+  translation 1.2 1.65 0
+  children [
+    Pose {
+      translation 0 0 0.07
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.6 0.62 0.66
+            roughness 0.5
+            metalness 0.3
+          }
+          geometry Box {
+            size 0.3 0.2 0.14
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.01 0.21
+      rotation 0 1 0 1.5708
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.2 0.42 0.75
+            roughness 0.35
+            metalness 0.3
+          }
+          geometry Cylinder {
+            height 0.28
+            radius 0.07
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.12 0.06 0.24
+      children [
+        USE BEACON_POST
+      ]
+    }
+    Pose {
+      translation -0.12 0.06 0.34
+      children [
+        Shape {
+          appearance DEF S3_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry USE BEACON_LAMP
+        }
+      ]
+    }
+  ]
+  name "S3 air compressor"
+  boundingObject Pose {
+    translation 0 0 0.07
+    children [
+      Box {
+        size 0.3 0.2 0.14
+      }
+    ]
+  }
+}
+
+# =================================================== POWER ROOM (EAST)
+DEF S4_TRANSFORMER Solid {
+  translation 1.65 0.2 0
+  children [
+    Pose {
+      translation 0 0 0.1
+      children [
+        Shape {
+          appearance DEF TRANSFORMER_GREEN PBRAppearance {
+            baseColor 0.32 0.4 0.34
+            roughness 0.6
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.2 0.3 0.2
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.1625 0
+      children [
+        DEF FIN_ROW Group {
+          children [
+            Pose {
+              translation -0.08 0 0.1
+              children [
+                DEF FIN Shape {
+                  appearance USE TRANSFORMER_GREEN
+                  geometry Box {
+                    size 0.012 0.025 0.16
+                  }
+                }
+              ]
+            }
+            Pose {
+              translation -0.04 0 0.1
+              children [
+                USE FIN
+              ]
+            }
+            Pose {
+              translation 0 0 0.1
+              children [
+                USE FIN
+              ]
+            }
+            Pose {
+              translation 0.04 0 0.1
+              children [
+                USE FIN
+              ]
+            }
+            Pose {
+              translation 0.08 0 0.1
+              children [
+                USE FIN
+              ]
+            }
+          ]
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.1625 0
+      children [
+        USE FIN_ROW
+      ]
+    }
+    Pose {
+      translation 0 -0.08 0.235
+      children [
+        DEF INSULATOR Shape {
+          appearance PBRAppearance {
+            baseColor 0.88 0.88 0.84
+            roughness 0.2
+            metalness 0
+          }
+          geometry Cylinder {
+            height 0.07
+            radius 0.015
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.235
+      children [
+        USE INSULATOR
+      ]
+    }
+    Pose {
+      translation 0 0.08 0.235
+      children [
+        USE INSULATOR
+      ]
+    }
+    Pose {
+      translation -0.1025 0 0.06
+      children [
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Box {
+            size 0.005 0.2 0.07
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.07 0.12 0.28
+      children [
+        USE BEACON_POST
+      ]
+    }
+    Pose {
+      translation 0.07 0.12 0.38
+      children [
+        Shape {
+          appearance DEF S4_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry USE BEACON_LAMP
+        }
+      ]
+    }
+  ]
+  name "S4 transformer"
+  boundingObject Pose {
+    translation 0 0 0.1
+    children [
+      Box {
+        size 0.2 0.3 0.2
+      }
+    ]
+  }
+}
+DEF S5_GENERATOR Solid {
+  translation 1.65 -1.0 0
+  children [
+    Pose {
+      translation 0 0 0.09
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.88 0.66 0.08
+            roughness 0.5
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.2 0.3 0.18
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.04 0.09 0.24
+      children [
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Cylinder {
+            height 0.12
+            radius 0.015
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.1025 0 0.05
+      children [
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Box {
+            size 0.005 0.22 0.06
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.1025 0 0.14
+      children [
+        Shape {
+          appearance USE DARK_PANEL
+          geometry Box {
+            size 0.005 0.16 0.03
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.07 -0.12 0.26
+      children [
+        USE BEACON_POST
+      ]
+    }
+    Pose {
+      translation 0.07 -0.12 0.36
+      children [
+        Shape {
+          appearance DEF S5_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry USE BEACON_LAMP
+        }
+      ]
+    }
+  ]
+  name "S5 diesel generator"
+  boundingObject Pose {
+    translation 0 0 0.09
+    children [
+      Box {
+        size 0.2 0.3 0.18
+      }
+    ]
+  }
+}
+
+# ================================================= CONTROL ROOM (SOUTH)
+DEF S6_CONTROL_PANEL Solid {
+  translation 0.3 -1.65 0
+  children [
+    Pose {
+      translation 0 0 0.15
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.78 0.78 0.74
+            roughness 0.5
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.3 0.2 0.3
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.1025 0.21
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.05 0.12 0.18
+            emissiveColor 0 0.25 0.4
+            roughness 0.2
+            metalness 0
+          }
+          geometry Box {
+            size 0.18 0.005 0.08
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.06 0.1025 0.06
+      children [
+        DEF GREEN_BUTTON Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.8 0.25
+            emissiveColor 0.05 0.5 0.15
+            roughness 0.4
+            metalness 0
+          }
+          geometry Box {
+            size 0.025 0.006 0.025
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.1025 0.06
+      children [
+        USE GREEN_BUTTON
+      ]
+    }
+    Pose {
+      translation 0.06 0.1025 0.06
+      children [
+        USE GREEN_BUTTON
+      ]
+    }
+    Pose {
+      translation 0.12 -0.07 0.38
+      children [
+        USE BEACON_POST
+      ]
+    }
+    Pose {
+      translation 0.12 -0.07 0.48
+      children [
+        Shape {
+          appearance DEF S6_LIGHT PBRAppearance {
+            baseColor 0.35 0.35 0.35
+            roughness 0.3
+            metalness 0
+          }
+          geometry USE BEACON_LAMP
+        }
+      ]
+    }
+  ]
+  name "S6 control panel"
+  boundingObject Pose {
+    translation 0 0 0.15
+    children [
+      Box {
+        size 0.3 0.2 0.3
+      }
+    ]
+  }
+}
+
+# ===================================================== MAPPED FIXTURES
+DEF CONVEYOR Solid {
+  translation -0.1 0.55 0
+  children [
+    Pose {
+      translation 0 0 0.06
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.3 0.32 0.35
+            roughness 0.6
+            metalness 0.5
+          }
+          geometry Box {
+            size 1.6 0.12 0.1
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.1125
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.08 0.08 0.08
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 1.56 0.1 0.005
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.78 0 0.07
+      rotation 1 0 0 1.5708
+      children [
+        DEF ROLLER Shape {
+          appearance USE STEEL
+          geometry Cylinder {
+            height 0.12
+            radius 0.045
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.78 0 0.07
+      rotation 1 0 0 1.5708
+      children [
+        USE ROLLER
+      ]
+    }
+  ]
+  name "conveyor belt"
+  boundingObject Pose {
+    translation 0 0 0.075
+    children [
+      Box {
+        size 1.6 0.12 0.15
+      }
+    ]
+  }
+}
+# cartons riding on the belt (moved by the controller, visual only)
+DEF BELT_BOX_1 Solid {
+  translation -0.6 0.55 0.152
+  children [
+    DEF BELT_CARTON Shape {
+      appearance DEF CARTON_BROWN PBRAppearance {
+        baseColor 0.62 0.48 0.3
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.1 0.08 0.07
+      }
+    }
+  ]
+  name "belt carton 1"
+}
+DEF BELT_BOX_2 Solid {
+  translation -0.1 0.55 0.152
+  children [
+    USE BELT_CARTON
+  ]
+  name "belt carton 2"
+}
+DEF BELT_BOX_3 Solid {
+  translation 0.4 0.55 0.152
+  children [
+    USE BELT_CARTON
+  ]
+  name "belt carton 3"
+}
+DEF RACK_A Solid {
+  translation -1.65 0.3 0
+  rotation 0 0 1 1.5708
+  children [
+    Pose {
+      translation 0.435 0.06 0.175
+      children [
+        DEF RACK_POST Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.28 0.65
+            roughness 0.5
+            metalness 0.4
+          }
+          geometry Box {
+            size 0.03 0.03 0.35
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.435 -0.06 0.175
+      children [
+        USE RACK_POST
+      ]
+    }
+    Pose {
+      translation -0.435 0.06 0.175
+      children [
+        USE RACK_POST
+      ]
+    }
+    Pose {
+      translation -0.435 -0.06 0.175
+      children [
+        USE RACK_POST
+      ]
+    }
+    Pose {
+      translation 0 0 0.02
+      children [
+        DEF RACK_SHELF Shape {
+          appearance PBRAppearance {
+            baseColor 0.55 0.56 0.58
+            roughness 0.4
+            metalness 0.5
+          }
+          geometry Box {
+            size 0.9 0.15 0.015
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.17
+      children [
+        USE RACK_SHELF
+      ]
+    }
+    Pose {
+      translation 0 0 0.32
+      children [
+        USE RACK_SHELF
+      ]
+    }
+    Pose {
+      translation -0.25 0 0.0825
+      children [
+        DEF CARTON Shape {
+          appearance USE CARTON_BROWN
+          geometry Box {
+            size 0.22 0.12 0.11
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.1 0 0.0825
+      children [
+        USE CARTON
+      ]
+    }
+    Pose {
+      translation -0.05 0 0.2325
+      children [
+        USE CARTON
+      ]
+    }
+    Pose {
+      translation 0.28 0 0.2325
+      children [
+        USE CARTON
+      ]
+    }
+  ]
+  name "storage rack"
+  boundingObject Pose {
+    translation 0 0 0.175
+    children [
+      Box {
+        size 0.9 0.15 0.35
+      }
+    ]
+  }
+}
+WoodenBox {
+  translation 0.6 -0.5 0.15
+  name "pallet stack A"
+  size 0.3 0.3 0.3
+}
+WoodenBox {
+  translation -0.6 -0.9 0.15
+  name "pallet stack B"
+  size 0.3 0.3 0.3
+}
+DEF CHARGER Solid {
+  translation -1.78 -1.5 0
+  children [
+    Pose {
+      translation 0 0 0.09
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.2 0.22 0.25
+            roughness 0.5
+            metalness 0.4
+          }
+          geometry Box {
+            size 0.06 0.12 0.18
+          }
+        }
+      ]
+    }
+    Pose {
+      translation 0.031 0 0.14
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.1 0.9 0.3
+            emissiveColor 0.1 0.9 0.3
+            roughness 0.3
+            metalness 0
+          }
+          geometry Box {
+            size 0.004 0.05 0.02
+          }
+        }
+      ]
+    }
+  ]
+  name "charging post"
+  boundingObject Pose {
+    translation 0 0 0.09
+    children [
+      Box {
+        size 0.06 0.12 0.18
+      }
+    ]
+  }
+}
+
+# ============================================ WARNING PANELS
+# Red warning panels on the machine fronts. The controller (Supervisor) shows
+# or hides them (z = -0.5) when a machine's visual condition changes.
+DEF WARN_S1 Pose {
+  translation -1.2 1.538 -0.5
+  children [
+    Shape {
+      appearance DEF FAULT_RED PBRAppearance {
+        baseColor 1 0 0
+        emissiveColor 0.8 0 0
+        roughness 0.4
+        metalness 0
+      }
+      geometry Box {
+        size 0.14 0.005 0.06
+      }
+    }
+  ]
+}
+DEF WARN_S2 Pose {
+  translation 0 1.538 0.06
+  children [
+    Shape {
+      appearance USE FAULT_RED
+      geometry Box {
+        size 0.14 0.005 0.06
+      }
+    }
+  ]
+}
+DEF WARN_S3 Pose {
+  translation 1.2 1.538 0.06
+  children [
+    Shape {
+      appearance USE FAULT_RED
+      geometry Box {
+        size 0.14 0.005 0.06
+      }
+    }
+  ]
+}
+DEF WARN_S4 Pose {
+  translation 1.538 0.2 -0.5
+  children [
+    Shape {
+      appearance USE FAULT_RED
+      geometry Box {
+        size 0.005 0.14 0.06
+      }
+    }
+  ]
+}
+DEF WARN_S5 Pose {
+  translation 1.538 -1.0 -0.5
+  children [
+    Shape {
+      appearance USE FAULT_RED
+      geometry Box {
+        size 0.005 0.14 0.06
+      }
+    }
+  ]
+}
+DEF WARN_S6 Pose {
+  translation 0.3 -1.538 -0.5
+  children [
+    Shape {
+      appearance USE FAULT_RED
+      geometry Box {
+        size 0.14 0.005 0.06
+      }
+    }
+  ]
+}
+
+# ========================================= UNMAPPED OBSTACLES (NOT IN MAP)
+DEF UNMAPPED_1 CardboardBox {
+  translation -0.6 1.35 0.06
+  name "dropped carton (unmapped)"
+  size 0.12 0.12 0.12
+}
+DEF UNMAPPED_2 WoodenBox {
+  translation 1.35 -0.4 0.1
+  name "misplaced crate (unmapped)"
+  size 0.2 0.2 0.2
+}
+DEF UNMAPPED_3 Solid {
+  translation -1.38 -0.6 0
+  children [
+    Pose {
+      translation 0 0 0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.15 0.3 0.6
+            roughness 0.5
+            metalness 0.4
+          }
+          geometry Cylinder {
+            height 0.2
+            radius 0.07
+          }
+        }
+      ]
+    }
+  ]
+  name "oil drum (unmapped)"
+  boundingObject Pose {
+    translation 0 0 0.1
+    children [
+      Cylinder {
+        height 0.2
+        radius 0.07
+      }
+    ]
+  }
+}
+
+# =============================================================== ROBOT
+E-puck {
+  translation -1.5 -1.5 0
+  rotation 0 0 1 0.785
+  name "IndustryGuard"
+  controller "industry_guard"
+  customData "mode=patrol; interval=60; rounds=0; runs=12"
+  supervisor TRUE
+  window "<none>"
+  camera_width 160
+  camera_height 120
+  turretSlot [
+    GPS {
+    }
+    InertialUnit {
+    }
+    Display {
+      width 240
+      height 370
+    }
+  ]
+}
